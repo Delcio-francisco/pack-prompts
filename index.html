@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack de Prompts DA · Délcio António</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:    #0A0A0A;
+  --green:    #0D1F1A;
+  --green2:   #0F2B22;
+  --gold:     #EF9F27;
+  --gold-dk:  #BA7517;
+  --white:    #FFFFFF;
+  --teal:     #1D9E75;
+  --teal-lt:  #5DCAA5;
+  --teal-soft:#9FE1CB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--green);
+  color: var(--white);
+  font-family: 'IBM Plex Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  background: rgba(13,31,26,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(29,158,117,.15);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-box {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 900; font-size: 13px;
+  color: var(--gold);
+}
+.logo-box img{
+  width: 100px;
+}
+
+.nav-name {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+  font-weight: 300;
+}
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--gold-dk); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29,158,117,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,158,117,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239,159,39,.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-lt);
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-label::before,
+.hero-label::after {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--teal);
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 86px);
+  line-height: 1.0;
+  color: var(--white);
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.hero-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--teal-soft);
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  position: relative;
+}
+
+.hero-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.price-old {
+  font-size: 13px;
+  color: #555;
+  text-decoration: line-through;
+  font-weight: 300;
+}
+
+.price-main {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.price-note {
+  font-size: 10px;
+  color: var(--teal-lt);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition: all .2s;
+}
+.hero-btn:hover { background: var(--gold-dk); transform: translateY(-2px); }
+.hero-btn-arrow { font-size: 16px; }
+
+.hero-note {
+  margin-top: 1rem;
+  font-size: 10px;
+  color: #444;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+/* ── SECTION BASE ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-lt);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--teal);
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.section-title em { color: var(--gold); font-style: italic; }
+
+.section-desc {
+  font-size: 12px;
+  color: var(--teal-soft);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 560px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(29,158,117,.3), transparent);
+  margin: 0 auto;
+}
+
+/* ── O QUE ESTÁ INCLUÍDO ── */
+.includes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: rgba(29,158,117,.1);
+  border: 1px solid rgba(29,158,117,.1);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.include-card {
+  background: var(--green2);
+  padding: 2rem;
+  transition: background .2s;
+}
+.include-card:hover { background: #112820; }
+
+.include-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: rgba(239,159,39,.15);
+  line-height: 1;
+  margin-bottom: .75rem;
+}
+
+.include-icon {
+  font-size: 22px;
+  margin-bottom: .75rem;
+}
+
+.include-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: .5rem;
+  line-height: 1.2;
+}
+
+.include-desc {
+  font-size: 11px;
+  color: var(--teal-soft);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.include-count {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 4px 10px;
+  border: 1px solid rgba(239,159,39,.3);
+  border-radius: 3px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── PREVIEW PROMPTS ── */
+.prompts-section { background: var(--black); }
+
+.prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 3rem;
+  border: 1px solid rgba(29,158,117,.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.prompt-item {
+  background: #0f0f0f;
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(29,158,117,.08);
+  transition: background .2s;
+  cursor: default;
+}
+.prompt-item:last-child { border-bottom: none; }
+.prompt-item:hover { background: #141414; }
+
+.prompt-idx {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: rgba(239,159,39,.2);
+  text-align: center;
+}
+
+.prompt-info {}
+.prompt-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.prompt-desc {
+  font-size: 10px;
+  color: var(--teal-soft);
+  font-weight: 300;
+  letter-spacing: .5px;
+}
+
+.prompt-tag {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-lt);
+  padding: 4px 10px;
+  border: 1px solid rgba(29,158,117,.3);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.prompt-blur {
+  filter: blur(4px);
+  opacity: .4;
+  pointer-events: none;
+}
+
+.blur-note {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 11px;
+  color: #444;
+  background: #0f0f0f;
+  letter-spacing: 1px;
+}
+
+/* ── PARA QUEM É ── */
+.for-who-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 3rem;
+}
+
+.for-card {
+  border: 1px solid rgba(29,158,117,.15);
+  border-radius: 10px;
+  padding: 1.5rem;
+  background: rgba(15,43,34,.5);
+}
+
+.for-icon { font-size: 28px; margin-bottom: 1rem; }
+
+.for-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: .5rem;
+}
+
+.for-desc {
+  font-size: 11px;
+  color: var(--teal-soft);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── RESULTADOS ── */
+.results-section { background: var(--green2); }
+
+.results-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(29,158,117,.1);
+  border: 1px solid rgba(29,158,117,.1);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.result-stat {
+  background: var(--green);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+  font-weight: 300;
+}
+
+/* ── CTA FINAL ── */
+.cta-section {
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239,159,39,.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-box {
+  border: 1px solid rgba(239,159,39,.3);
+  border-radius: 16px;
+  padding: 4rem 3rem;
+  max-width: 640px;
+  margin: 0 auto;
+  background: rgba(15,43,34,.4);
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+
+.cta-box-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cta-box-title em { color: var(--gold); font-style: italic; }
+
+.cta-box-sub {
+  font-size: 12px;
+  color: var(--teal-soft);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+.cta-price-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 2rem;
+}
+
+.cta-price-main {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.cta-price-note {
+  text-align: left;
+}
+.cta-price-note span {
+  display: block;
+  font-size: 10px;
+  color: var(--teal-soft);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.cta-big-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 18px 44px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+  margin-bottom: 1rem;
+}
+.cta-big-btn:hover { background: var(--gold-dk); transform: translateY(-2px); }
+
+.cta-guarantee {
+  font-size: 10px;
+  color: #444;
+  letter-spacing: 1px;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(29,158,117,.1);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.footer-handle {
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 1.5px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-label  { animation: fadeUp .6s ease both; }
+.hero-title  { animation: fadeUp .6s .1s ease both; }
+.hero-sub    { animation: fadeUp .6s .2s ease both; }
+.hero-price-row { animation: fadeUp .6s .3s ease both; }
+.hero-btn    { animation: fadeUp .6s .4s ease both; }
+.hero-note   { animation: fadeUp .6s .5s ease both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  nav { padding: 1rem 1.25rem; }
+  .results-row { grid-template-columns: 1fr; }
+  .prompt-item { grid-template-columns: 30px 1fr; }
+  .prompt-tag { display: none; }
+  .cta-box { padding: 2.5rem 1.5rem; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box"><img src="logo.png" alt=""></div>
+    <span class="nav-name">Délcio António</span>
+  </div>
+  <a href="#comprar" class="nav-cta">Quero o Pack</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-label">Pack Premium de Prompts · DA · 2026</div>
+
+  <h1 class="hero-title">
+    50 prompts testados.<br><em>Resultados reais.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Fotos profissionais, cenas cinematográficas e banners para negócios.<br>
+    Copia. Cola. Publica. Sem experiência técnica.
+  </p>
+
+  <div class="hero-price-row">
+    <span class="price-old">7.000 Kz</span>
+    <span class="price-main">3.000 Kz</span>
+    <span class="price-note">Lançamento</span>
+  </div>
+
+  <a href="#comprar" class="hero-btn">
+    Quero o Pack Agora
+    <span class="hero-btn-arrow">→</span>
+  </a>
+
+  <p class="hero-note">Entrega imediata · Acesso vitalício</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- O QUE ESTÁ INCLUÍDO -->
+<section>
+  <div class="container">
+    <div class="section-label">Conteúdo do Pack</div>
+    <h2 class="section-title">3 módulos.<br><em>50 prompts</em> testados.</h2>
+    <p class="section-desc">Cada prompt foi testado e optimizado. Copia, substitui as variáveis e o resultado é profissional.</p>
+
+    <div class="includes-grid">
+      <div class="include-card">
+        <div class="include-num">01</div>
+        <div class="include-icon">📸</div>
+        <div class="include-title">Fotos Profissionais</div>
+        <div class="include-desc">40 prompts para Gemini e Midjourney. 5 categorias: Executivo Elegante, Criador de Conteúdo, Autoridade & Luxo, Moderno & Urbano, Minimalista & Estúdio.</div>
+        <div class="include-count">40 Prompts</div>
+      </div>
+
+      <div class="include-card">
+        <div class="include-num">02</div>
+        <div class="include-icon">🎬</div>
+        <div class="include-title">Cinematográfico</div>
+        <div class="include-desc">5 cenas para ChatGPT com estética de cinema — Neon Cyberpunk, Film Noir, Golden Hour, Editorial Fashion e Action Hero. Alto impacto visual garantido.</div>
+        <div class="include-count">5 Prompts</div>
+      </div>
+
+      <div class="include-card">
+        <div class="include-num">03</div>
+        <div class="include-icon">📣</div>
+        <div class="include-title">Banners para Negócios</div>
+        <div class="include-desc">5 prompts para Ideogram com texto legível integrado. Lançamentos, citações, eventos, thumbnails e ofertas. Sistema de variáveis — troca 4 palavras e o banner está pronto.</div>
+        <div class="include-count">5 Prompts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREVIEW DOS PROMPTS -->
+<section class="prompts-section">
+  <div class="container">
+    <div class="section-label">Preview</div>
+    <h2 class="section-title">Uma amostra<br><em>do que recebes.</em></h2>
+    <p class="section-desc">3 prompts visíveis. Os restantes 47 são exclusivos para quem compra.</p>
+
+    <div class="prompt-list">
+      <div class="prompt-item">
+        <div class="prompt-idx">01</div>
+        <div class="prompt-info">
+          <div class="prompt-name">CEO Clássico</div>
+          <div class="prompt-desc">Retrato profissional com spotlight dramático · ideal para LinkedIn e bio</div>
+        </div>
+        <div class="prompt-tag">Módulo 1</div>
+      </div>
+
+      <div class="prompt-item">
+        <div class="prompt-idx">02</div>
+        <div class="prompt-info">
+          <div class="prompt-name">Neon Cyberpunk Portrait</div>
+          <div class="prompt-desc">Iluminação neon azul e magenta · cena urbana chuvosa · estética de cinema</div>
+        </div>
+        <div class="prompt-tag">Módulo 2</div>
+      </div>
+
+      <div class="prompt-item">
+        <div class="prompt-idx">03</div>
+        <div class="prompt-info">
+          <div class="prompt-name">Banner Restaurante / Take-away</div>
+          <div class="prompt-desc">Sistema de 4 variáveis · texto legível integrado · pronto para publicar</div>
+        </div>
+        <div class="prompt-tag">Módulo 3</div>
+      </div>
+
+      <div class="prompt-item prompt-blur">
+        <div class="prompt-idx">04</div>
+        <div class="prompt-info">
+          <div class="prompt-name">Estilo Forbes · Editorial de Luxo</div>
+          <div class="prompt-desc">••••••••••••••••••••••••••••••••</div>
+        </div>
+        <div class="prompt-tag">Módulo 1</div>
+      </div>
+
+      <div class="prompt-item prompt-blur">
+        <div class="prompt-idx">05</div>
+        <div class="prompt-info">
+          <div class="prompt-name">Golden Hour Cinematic</div>
+          <div class="prompt-desc">••••••••••••••••••••••••••••••••</div>
+        </div>
+        <div class="prompt-tag">Módulo 2</div>
+      </div>
+
+      <div class="blur-note">+ 45 prompts exclusivos dentro do pack</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARA QUEM É -->
+<section>
+  <div class="container">
+    <div class="section-label">Para Quem É</div>
+    <h2 class="section-title">Para quem quer<br><em>resultados reais.</em></h2>
+
+    <div class="for-who-grid">
+      <div class="for-card">
+        <div class="for-icon">📱</div>
+        <div class="for-title">Criadores de Conteúdo</div>
+        <div class="for-desc">Que querem fotos profissionais e posts de impacto sem pagar a fotógrafos ou designers.</div>
+      </div>
+      <div class="for-card">
+        <div class="for-icon">🏪</div>
+        <div class="for-title">Donos de Negócio</div>
+        <div class="for-desc">Que precisam de banners profissionais para redes sociais — restaurantes, salões, clínicas, lojas.</div>
+      </div>
+      <div class="for-card">
+        <div class="for-icon">🎨</div>
+        <div class="for-title">Designers e Freelancers</div>
+        <div class="for-desc">Que querem acelerar a produção de visuais premium para os seus clientes usando IA.</div>
+      </div>
+      <div class="for-card">
+        <div class="for-icon">🚀</div>
+        <div class="for-title">Empreendedores Digitais</div>
+        <div class="for-desc">Que estão a construir a sua presença online e precisam de imagens de autoridade sem estúdio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTADOS / PROVA -->
+<section class="results-section">
+  <div class="container">
+    <div class="section-label">Resultados Reais</div>
+    <h2 class="section-title">50 prompts testados.<br><em>Zero achismos.</em></h2>
+    <p class="section-desc">Cada prompt foi gerado, testado e refinado antes de entrar no pack. O que recebes funciona.</p>
+
+    <div class="results-row">
+      <div class="result-stat">
+        <div class="stat-num">50</div>
+        <div class="stat-label">Prompts testados e prontos</div>
+      </div>
+      <div class="result-stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Ferramentas cobertas · Gemini · ChatGPT · Ideogram</div>
+      </div>
+      <div class="result-stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Categorias visuais · do perfil ao banner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="comprar">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-box">
+      <div class="section-label" style="justify-content:center;margin-bottom:1.5rem;">Oferta de Lançamento</div>
+      <h2 class="cta-box-title">50 prompts testados<br>por <em>3.000 Kz.</em></h2>
+      <p class="cta-box-sub">Módulo 1 · 40 fotos profissionais · Gemini e Midjourney<br>Módulo 2 · 5 cenas cinematográficas · ChatGPT<br>Módulo 3 · 5 banners para negócios · Ideogram</p>
+
+      <div class="cta-price-block">
+        <div class="cta-price-main">3.000 Kz</div>
+        <div class="cta-price-note">
+          <span>Pagamento único</span>
+          <span>Acesso vitalício</span>
+        </div>
+      </div>
+
+      <div style="
+        background: #0a1a14;
+        border: 1px solid rgba(239,159,39,.25);
+        border-radius: 10px;
+        padding: 20px 22px;
+        margin-bottom: 20px;
+        text-align: left;
+      ">
+        <div style="
+          font-size: 9px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: #1D9E75;
+          margin-bottom: 14px;
+          font-family: 'IBM Plex Mono', monospace;
+        ">Como pagar</div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="
+              background: rgba(239,159,39,.1);
+              border: 1px solid rgba(239,159,39,.3);
+              border-radius: 4px;
+              padding: 4px 8px;
+              font-size: 9px;
+              letter-spacing: 1px;
+              color: #EF9F27;
+              white-space: nowrap;
+              font-family: 'IBM Plex Mono', monospace;
+            ">Multicaixa Express</div>
+            <div style="font-size:13px;color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:500;padding-top:2px;">954 268 780</div>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="
+              background: rgba(239,159,39,.1);
+              border: 1px solid rgba(239,159,39,.3);
+              border-radius: 4px;
+              padding: 4px 8px;
+              font-size: 9px;
+              letter-spacing: 1px;
+              color: #EF9F27;
+              white-space: nowrap;
+              font-family: 'IBM Plex Mono', monospace;
+            ">IBAN</div>
+            <div style="font-size:11px;color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:500;padding-top:3px;word-break:break-all;">AO06.0006.0000.5529.3038.3015.7</div>
+          </div>
+        </div>
+
+        <div style="
+          margin-top: 14px;
+          padding-top: 14px;
+          border-top: 1px solid rgba(29,158,117,.15);
+          font-size: 11px;
+          color: #9FE1CB;
+          line-height: 1.6;
+          font-family: 'IBM Plex Mono', monospace;
+          font-weight: 300;
+        ">Após transferir, clica no botão abaixo e envia o comprovativo no meu Direct. Receberes o pack no mesmo dia.</div>
+      </div>
+
+      <a href="https://instagram.com/delcioantonio16" target="_blank" class="cta-big-btn">
+        Enviar Comprovativo →
+      </a>
+
+      <p class="cta-guarantee">Dúvidas? Manda "PACK" na DM · @delcioantonio16</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Délcio António · Todos os direitos reservados</span>
+  <span class="footer-handle">@delcioantonio16</span>
+</footer>
+
+</body>
+</html>
